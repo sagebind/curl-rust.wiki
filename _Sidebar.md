@@ -1,0 +1,1 @@
+- [libcurl API documentation](https://curl.se/libcurl/c/)
