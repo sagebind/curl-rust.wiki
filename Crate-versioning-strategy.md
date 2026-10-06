@@ -27,6 +27,12 @@ We follow [Cargo's subset of Semantic Versioning](https://doc.rust-lang.org/carg
 
 In practice, we are _very_ cautious and conservative about breaking changes, since `curl` and `curl-sys` are somewhat foundational crates in the Rust ecosystem, and releasing a breaking change could cause a lot of headache for downstream developers of many projects. This is especially true of `curl-sys`, which by necessity declares [`links` in its manifest](https://doc.rust-lang.org/cargo/reference/build-scripts.html#the-links-manifest-key) which has a side-effect of causing Cargo to not allow two versions of `curl-sys` to exist simultaneously in the final binary. Not that you would want that anyway if it were possible, since both curl-rust and libcurl have global state.
 
+## Upgrading libcurl
+
+We do **not** consider upgrading the bundled libcurl version to be a breaking change of `curl-sys`, so long as libcurl itself does not ship with any breaking API changes. However, this may mean that new versions of libcurl may increase their minimum required versions of system dependencies at build time, such as C compiler versions, libc, or its dependencies such as OpenSSL.
+
+This may have the unfortunate consequence of causing a project that formerly compiled on an older system to no longer compile on that same system. While we understand that this can be frustrating and is not an ideal situation, we feel that this downside is a smaller negative impact to the Crates.io ecosystem at large than the alternative, which would be to bump our major version every time libcurl increases its requirements of any system dependency.
+
 ## Minimum supported libcurl versions
 
 We do aim to keep `curl-sys` relatively up-to-date with the latest upstream libcurl version, at least for the version bundled with the crate. However, since you can dynamically link to any libcurl version, we aim to keep the bindings of `curl-sys` itself compatible with older libcurl versions wherever possible, since users have a diverse set of versions of libcurl installed on their systems.
